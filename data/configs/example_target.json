@@ -1,0 +1,19 @@
+{
+  "target_id": "detector_bert_01",
+  "family": "bert",
+  "architecture": null,
+  "access_mode": "black_box",
+  "language": "en",
+  "output": {
+    "type": "classification",
+    "confidence_available": true,
+    "labels": {
+      "LABEL_0": "LEGITIMATE",
+      "LABEL_1": "PHISHING"
+    }
+  },
+  "explainability": {
+    "available": false,
+    "method": null
+  }
+}

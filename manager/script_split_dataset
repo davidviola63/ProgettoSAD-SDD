@@ -1,0 +1,3 @@
+Inserisci il nuovo dataset nella cartella data/raw/ e, dalla radice del progetto, esegui:
+
+python -m manager.dataset_manager --input data/raw/Nazario.csv --output data/processed --ratio 0.8 --seed 12
