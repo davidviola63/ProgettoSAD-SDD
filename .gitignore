@@ -1,0 +1,21 @@
+# Ambienti virtuali
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# Configurazioni IDE
+.idea/
+.vscode/
+
+# Cache test
+.pytest_cache/
+.coverage
+
+# Configurazioni locali
+.env
+.env.*
+!.env.example

@@ -2,8 +2,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from manager.dataset_manager import load_records, save_split, split_records
-
+from manager.dataset_manager import (
+    load_records,
+    save_split,
+    split_records,
+    load_label_mapping,
+    to_email_sample,
+)
 
 class DatasetManagerTests(unittest.TestCase):
     def setUp(self):
@@ -38,6 +43,36 @@ class DatasetManagerTests(unittest.TestCase):
             self.assertEqual(len(json.loads((dest/'test.json').read_text())), 20)
             self.assertTrue((dest/'split_manifest.json').exists())
 
+    def test_load_label_mapping(self):
+        """Verifica il caricamento del mapping di Nazario."""
+
+        mapping = load_label_mapping("data/configs/nazario.json")
+
+        self.assertEqual(mapping["1"], "PHISHING")
+        self.assertEqual(mapping["0"], "LEGITIMATE")
+
+
+    def test_to_email_sample(self):
+        """Verifica la conversione di un record in EmailSample."""
+
+        mapping = load_label_mapping("data/configs/nazario.json")
+
+        record = {
+            "email_id": "E000001",
+            "subject": "Security alert",
+            "body": "Please verify your account.",
+            "label": 1,
+        }
+
+        email = to_email_sample(record, mapping)
+
+        self.assertEqual(email.email_id, "E000001")
+        self.assertEqual(email.label, "PHISHING")
+        self.assertEqual(email.subject, record["subject"])
+        self.assertEqual(email.body, record["body"])
+
+        # Il record originale non deve essere modificato.
+        self.assertEqual(record["label"], 1)
 
 if __name__ == '__main__':
     unittest.main()

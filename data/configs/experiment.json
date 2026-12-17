@@ -1,0 +1,22 @@
+
+{
+  "experiment_name": "bert_like_phishing_robustness",
+
+  "dataset": {
+    "split_seed": 12,
+    "train_ratio": 0.8
+  },
+
+  "attack": {
+    "max_iterations_per_email": 5,
+    "max_queries_per_email": 10
+  },
+
+  "quality": {
+    "min_semantic_similarity": 0.85
+  },
+
+  "linucb": {
+    "alpha": 1.0
+  }
+}

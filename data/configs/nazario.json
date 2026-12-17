@@ -1,0 +1,7 @@
+{
+  "dataset_name": "Nazario",
+  "label_mapping": {
+    "0": "LEGITIMATE",
+    "1": "PHISHING"
+  }
+}
