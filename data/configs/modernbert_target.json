@@ -1,11 +1,11 @@
 {
-  "target_id": "detector_bert_01",
-  "family": "bert",
-  "architecture": null,
-  "access_mode": "black_box",
+  "target_id": "modernbert_phish_detector",
+  "family": "MODERNBERT",
+  "architecture": "MODERNBERT",
+  "access_mode": "BLACK_BOX",
   "language": "en",
   "output": {
-    "type": "classification",
+    "type": "CLASSIFICATION",
     "confidence_available": true,
     "labels": {
       "LABEL_0": "LEGITIMATE",

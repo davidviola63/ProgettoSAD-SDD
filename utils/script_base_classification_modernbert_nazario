@@ -1,0 +1,20 @@
+Baseline su Nazario
+Ora possiamo misurare quanti messaggi del dataset vengono classificati correttamente prima di qualsiasi trasformazione.
+
+Baseline completa del test set:
+python modernbert_baseline.py --dataset data/processed/test.json --limit 0
+
+
+Baseline completa del training set:
+python modernbert_baseline.py --dataset data/processed/train.json --limit 0
+
+I due insiemi comprendono rispettivamente 313 e 1.250 e-mail.
+
+Risultati che ci interessano
+
+Metrica	                    Significato
+____________________________________________
+Detection rate	           | Percentuale di e-mail phishing riconosciute
+Phishing score medio	   | Confidenza media assegnata alla classe phishing
+Falsi negativi	           | E-mail phishing classificate come legittime
+E-mail eleggibili	       | Messaggi inizialmente classificati come phishing, sui quali valutare successivamente la robustezza

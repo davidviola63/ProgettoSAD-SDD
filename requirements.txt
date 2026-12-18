@@ -1,1 +1,5 @@
 numpy>=1.26,<3
+torch
+transformers>=4.48
+huggingface_hub
+

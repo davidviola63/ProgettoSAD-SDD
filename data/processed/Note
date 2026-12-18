@@ -1,0 +1,4 @@
+ 1) Durante l'analisi preliminare delle lunghezze tokenizzate sono state individuate due osservazioni estremamente anomale,
+  rispettivamente di 3.038.399 e 481.122 token. Dopo la verifica della loro natura, sono state escluse dal training set sperimentale,
+   mantenendo inalterato il dataset originale. La partizione risultante comprende 1.250 e-mail di training e 313 di test,
+    conservando sostanzialmente il rapporto 80/20.
