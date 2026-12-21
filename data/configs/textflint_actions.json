@@ -1,0 +1,24 @@
+{
+  "catalog_version": "ut_v1",
+  "source": "TextFlint",
+  "action_ids": [
+    "UT01",
+    "UT02",
+    "UT03",
+    "UT04",
+    "UT05",
+    "UT06",
+    "UT07",
+    "UT08"
+  ],
+  "transformations": {
+    "UT01": "WordCase",
+    "UT02": "Punctuation",
+    "UT03": "Contraction",
+    "UT04": "Keyboard",
+    "UT05": "Typos",
+    "UT06": "SpellingError",
+    "UT07": "SwapSynWordNet",
+    "UT08": "InsertAdv"
+  }
+}

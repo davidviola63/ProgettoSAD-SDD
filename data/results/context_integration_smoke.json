@@ -1,0 +1,113 @@
+{
+  "schema_version": "context_v2",
+  "schema_hash": "16fc8e7a2f71040080f8f0270eed91c440d68fbfc5a8f00b6fd5d98c95f9589b",
+  "action_ids": [
+    "UT01",
+    "UT02",
+    "UT03",
+    "UT04",
+    "UT05",
+    "UT06",
+    "UT07",
+    "UT08"
+  ],
+  "values": [
+    -1.2879145016829927,
+    0.2085917630741822,
+    0.3476855316208094,
+    2.6749239080758693,
+    0.03783783783783784,
+    0.03918918918918919,
+    0.9656451940536499,
+    1.0,
+    1.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "feature_names": [
+    "subject_length",
+    "body_length",
+    "word_count",
+    "url_count",
+    "digit_ratio",
+    "special_char_ratio",
+    "phishing_score",
+    "predicted_phishing",
+    "score_available",
+    "iteration_ratio",
+    "query_usage_ratio",
+    "log_cumulative_cost",
+    "mean_similarity",
+    "mean_plausibility",
+    "log_mean_cost",
+    "valid_rate",
+    "quality_available",
+    "action_0_count",
+    "action_1_count",
+    "action_2_count",
+    "action_3_count",
+    "action_4_count",
+    "action_5_count",
+    "action_6_count",
+    "action_7_count"
+  ],
+  "raw_features": {
+    "email": {
+      "subject_length": -1.2879145016829927,
+      "body_length": 0.2085917630741822,
+      "word_count": 0.3476855316208094,
+      "url_count": 2.6749239080758693,
+      "digit_ratio": 0.03783783783783784,
+      "special_char_ratio": 0.03918918918918919
+    },
+    "prediction": {
+      "target_id": "modernbert_phish_detector",
+      "label": "PHISHING",
+      "raw_label": "LABEL_1",
+      "scores": {
+        "PHISHING": 0.9656451940536499,
+        "LEGITIMATE": 0.034354764968156815
+      }
+    },
+    "state": {
+      "email_id": "E000240",
+      "current_subject": "Dear Email User,",
+      "current_body": "Dear Email User, Your mailbox has exceeded one or more size limits set by your administrator. Your mailbox size is 164899 KB. You are to receive this warning when your mailbox reaches 160000 KB mailbox size limits: Account Would be disabled only if account owner refuses to re validate account within 48 hours of receiving this warning. To reset and re validate kindly CLICK HERE: Activate Here: http://amuhelp.jimdo.com/ Thank you? Dear Email User, Your mailbox has exceeded one or more size limits set by your administrator. Your mailbox size is 164899 KB. You are to receive this warning when your mailbox reaches 160000 KB mailbox size limits: Account Would be disabled only if account owner refuses  to re validate account within 48 hours of receiving this warning. To reset and re validate kindly CLICK HERE: Activate Here:   http://amuhelp.jimdo.com/ Thank you​",
+      "applied_actions": [],
+      "iteration": 0,
+      "cumulative_transformation_cost": 0.0
+    },
+    "query_count": 1,
+    "history": {
+      "attempt_count": 0,
+      "action_counts": {
+        "UT01": 0,
+        "UT02": 0,
+        "UT03": 0,
+        "UT04": 0,
+        "UT05": 0,
+        "UT06": 0,
+        "UT07": 0,
+        "UT08": 0
+      },
+      "mean_similarity": null,
+      "mean_plausibility": null,
+      "mean_cost": null,
+      "valid_rate": null
+    }
+  }
+}
