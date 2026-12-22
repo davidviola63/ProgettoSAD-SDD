@@ -68,65 +68,90 @@ class ContextBuilder:
         return value
 
     def _read_history(self, summary: Mapping | None) -> tuple[list[float], dict]:
-        """Accetta un riepilogo di tentativi conclusi, non l'intero AttackRecord.
+        """Legge lo storico, ammettendo metriche di qualità mancanti."""
 
-        Schema (se presente):
-          attempt_count: int
-          action_counts: dict[action_id, int] (tutte le 8 chiavi)
-          mean_similarity: float in [0,1] oppure None
-          mean_plausibility: float in [0,1] oppure None
-          mean_cost: float >=0 oppure None
-          valid_rate: float in [0,1] oppure None
-        Le quattro medie/tassi devono essere tutte presenti o tutte None.
-        """
         if summary is None:
             summary = {
                 "attempt_count": 0,
-                "action_counts": {action: 0 for action in self.action_ids},
+                "action_counts": {
+                    action: 0 for action in self.action_ids
+                },
                 **{name: None for name in self.HISTORY_FIELDS},
             }
+
         if not isinstance(summary, Mapping):
-            raise TypeError("history_summary deve essere una mappa o None")
+            raise TypeError("history_summary deve essere una mappa")
 
         count = summary.get("attempt_count")
         if type(count) is not int or count < 0:
-            raise ValueError("attempt_count deve essere un intero non negativo")
+            raise ValueError("attempt_count non valido")
+
         counts = summary.get("action_counts")
-        if not isinstance(counts, Mapping) or set(counts) != set(self.action_ids):
-            raise ValueError("action_counts deve contenere esattamente le 8 azioni")
+        if (
+                not isinstance(counts, Mapping)
+                or set(counts) != set(self.action_ids)
+        ):
+            raise ValueError("action_counts non valido")
+
         if any(type(n) is not int or n < 0 for n in counts.values()):
-            raise ValueError("I conteggi delle azioni devono essere interi non negativi")
+            raise ValueError("Conteggi delle azioni non validi")
+
         if sum(counts.values()) != count:
-            raise ValueError("La somma degli utilizzi deve coincidere con attempt_count")
+            raise ValueError("Conteggi incoerenti con attempt_count")
 
-        metrics = [summary.get(name) for name in self.HISTORY_FIELDS]
+        metrics = {
+            name: summary.get(name)
+            for name in self.HISTORY_FIELDS
+        }
+
         if count == 0:
-            if any(v is not None for v in metrics):
-                raise ValueError("Senza tentativi, le statistiche devono essere None")
-            metrics_numeric = [0.0] * 4
-            available = 0.0
+            if any(value is not None for value in metrics.values()):
+                raise ValueError("Storico vuoto con metriche presenti")
         else:
-            if any(v is None for v in metrics):
-                raise ValueError("Con tentativi, tutte le statistiche devono essere presenti")
-            metrics_numeric = [
-                self._number(metrics[0], "mean_similarity", maximum=1.0),
-                self._number(metrics[1], "mean_plausibility", maximum=1.0),
-                self._number(metrics[2], "mean_cost"),
-                self._number(metrics[3], "valid_rate", maximum=1.0),
-            ]
-            available = 1.0
+            # Costo medio e tasso di validità sono sempre
+            # calcolabili quando esiste almeno un tentativo.
+            if (
+                    metrics["mean_cost"] is None
+                    or metrics["valid_rate"] is None
+            ):
+                raise ValueError("Statistiche obbligatorie mancanti")
 
-        sim, plaus, cost, valid = metrics_numeric
-        values = [sim, plaus, math.log1p(cost), valid, available]
-        values.extend(float(counts[action]) for action in self.action_ids)
+        # Valida tutti i valori realmente disponibili.
+        for name in self.HISTORY_FIELDS:
+            value = metrics[name]
+
+            if value is not None:
+                maximum = None if name == "mean_cost" else 1.0
+                metrics[name] = self._number(
+                    value, name, maximum=maximum
+                )
+
+        quality_available = float(
+            metrics["mean_similarity"] is not None
+            and metrics["mean_plausibility"] is not None
+        )
+
+        # Lo zero è soltanto un valore convenzionale nel vettore.
+        # I metadati mantengono i None originali.
+        values = [
+            metrics["mean_similarity"] or 0.0,
+            metrics["mean_plausibility"] or 0.0,
+            math.log1p(metrics["mean_cost"] or 0.0),
+            metrics["valid_rate"] or 0.0,
+            quality_available,
+        ]
+
+        values.extend(
+            float(counts[action])
+                for action in self.action_ids
+        )
+
         raw = {
             "attempt_count": count,
             "action_counts": dict(counts),
-            "mean_similarity": metrics[0],
-            "mean_plausibility": metrics[1],
-            "mean_cost": metrics[2],
-            "valid_rate": metrics[3],
+            **metrics,
         }
+
         return values, raw
 
     def build(
