@@ -164,6 +164,10 @@ def save_split(
     records = load_records(input_path)
     train, test = split_records(records, train_ratio, seed)
 
+    # Esclusione delle due email Nazario che superano il limite di 8192 token
+    excluded_ids = {"E000001", "E000534"}
+    train = [email for email in train if email["email_id"] not in excluded_ids]
+
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # JSON conserva i tipi e tutte le colonne originali.
