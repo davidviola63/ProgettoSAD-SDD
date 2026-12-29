@@ -1,9 +1,14 @@
+"""Step 05 - Gestione dello storico di sequenze di trasformazioni per episodio.
 
-"""Gestione dello storico dei tentativi di un singolo episodio."""
+Ogni record rappresenta un tentativo di una sequenza (SEQ01, SEQ02, ...),
+non una singola trasformazione elementare. Lo storico non e' un input
+necessario del ContextBuilder a contesto fisso.
+"""
 
 import json
 from math import isclose
 from pathlib import Path
+from collections.abc import Sequence
 
 from objects.attack_record import AttackRecord
 from objects.history_summary import HistorySummary
@@ -15,8 +20,8 @@ class AttackHistoryManager:
         episode_id: str,
         email_id: str,
         target_id: str,
-        action_ids: tuple[str, ...],
-    ):
+        action_ids: Sequence[str],
+    ) -> None:
         for name, value in (
             ("episode_id", episode_id),
             ("email_id", email_id),
@@ -26,27 +31,21 @@ class AttackHistoryManager:
                 raise ValueError(f"{name} non valido")
 
         actions = tuple(action_ids)
-
         if (
-            len(actions) != 8
-            or len(set(actions)) != 8
-            or any(
-                not isinstance(a, str) or not a.strip()
-                for a in actions
-            )
+            not actions
+            or any(not isinstance(a, str) or not a.strip() for a in actions)
+            or len(set(actions)) != len(actions)
         ):
-            raise ValueError("Sono richiesti 8 action_ids univoci")
+            raise ValueError("Occorre almeno un action_id univoco e non vuoto")
 
         self.episode_id = episode_id
         self.email_id = email_id
         self.target_id = target_id
         self.action_ids = actions
-
         self._records: list[AttackRecord] = []
 
     def add_record(self, record: AttackRecord) -> None:
-        """Registra un tentativo dopo averne verificato la coerenza."""
-
+        """Registra un tentativo, verificando episodio, azione, ordine e costi."""
         if not isinstance(record, AttackRecord):
             raise TypeError("Il record deve essere un AttackRecord")
 
@@ -61,16 +60,10 @@ class AttackHistoryManager:
             raise ValueError(f"Azione non prevista: {record.action}")
 
         expected_iteration = len(self._records) + 1
-
         if record.iteration != expected_iteration:
-            raise ValueError(
-                f"Iterazione attesa: {expected_iteration}"
-            )
+            raise ValueError(f"Iterazione attesa: {expected_iteration}")
 
-        expected_cost = (
-            self.cumulative_cost + record.transformation_cost
-        )
-
+        expected_cost = self.cumulative_cost + record.transformation_cost
         if not isclose(
             record.cumulative_cost,
             expected_cost,
@@ -87,32 +80,22 @@ class AttackHistoryManager:
 
     @property
     def cumulative_cost(self) -> float:
-        return sum(
-            record.transformation_cost
-            for record in self._records
-        )
+        return sum(record.transformation_cost for record in self._records)
 
     @property
     def total_queries(self) -> int:
         return sum(record.query_cost for record in self._records)
 
     def get_records(self) -> tuple[AttackRecord, ...]:
-        """Restituisce i record in ordine cronologico."""
         return tuple(self._records)
 
     def get_last_record(self) -> AttackRecord | None:
-        """Restituisce l'ultimo tentativo, se presente."""
         return self._records[-1] if self._records else None
 
     def get_summary(self) -> HistorySummary:
-        """Calcola le statistiche dello storico corrente."""
-        return HistorySummary.from_records(
-            self._records,
-            self.action_ids,
-        )
+        return HistorySummary.from_records(self._records, self.action_ids)
 
     def to_dict(self) -> dict:
-        """Esporta lo storico come dizionario serializzabile."""
         return {
             "episode_id": self.episode_id,
             "email_id": self.email_id,
@@ -122,22 +105,13 @@ class AttackHistoryManager:
             "cumulative_cost": self.cumulative_cost,
             "total_queries": self.total_queries,
             "summary": self.get_summary().to_dict(),
-            "records": [
-                record.to_dict()
-                for record in self._records
-            ],
+            "records": [record.to_dict() for record in self._records],
         }
 
     def save(self, path: str | Path) -> None:
-        """Salva lo storico completo in un file JSON."""
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
-
         output.write_text(
-            json.dumps(
-                self.to_dict(),
-                indent=2,
-                ensure_ascii=False,
-            ),
+            json.dumps(self.to_dict(), indent=2, ensure_ascii=False),
             encoding="utf-8",
         )

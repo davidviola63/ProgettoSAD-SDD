@@ -1,0 +1,21 @@
+email_id,trial,sequence,status,applied,attempted,reward_proxy,original_chars,transformed_chars,error
+E000240,1,SEQ01,ERROR,0,1,0.0,886,886,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000240,2,SEQ02,ERROR,0,1,0.0,886,886,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000949,1,SEQ03,ERROR,0,1,0.0,288,288,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000949,2,SEQ04,ERROR,0,1,0.0,288,288,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001443,1,SEQ05,ERROR,0,1,0.0,567,567,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001443,2,SEQ06,ERROR,0,1,0.0,567,567,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001338,1,SEQ07,ERROR,0,1,0.0,765,765,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001338,2,SEQ08,ERROR,0,1,0.0,765,765,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001188,1,SEQ09,ERROR,0,1,0.0,1108,1108,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001188,2,SEQ10,ERROR,0,1,0.0,1108,1108,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001320,1,SEQ05,ERROR,0,1,0.0,1177,1177,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001320,2,SEQ06,ERROR,0,1,0.0,1177,1177,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000953,1,SEQ07,ERROR,0,1,0.0,332,332,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000953,2,SEQ08,ERROR,0,1,0.0,332,332,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000221,1,SEQ01,ERROR,0,1,0.0,862,862,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000221,2,SEQ02,ERROR,0,1,0.0,862,862,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001222,1,SEQ09,ERROR,0,1,0.0,428,428,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E001222,2,SEQ10,ERROR,0,1,0.0,428,428,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000731,1,SEQ03,ERROR,0,1,0.0,574,574,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto
+E000731,2,SEQ04,ERROR,0,1,0.0,574,574,TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto

@@ -51,7 +51,7 @@ class ContextVector:
     feature_names: tuple[str, ...]
     raw_features: Mapping[str, Any] = field(default_factory=dict)
 
-    schema_version: str = "context_v2"
+    schema_version: str = "context_v3"
     action_ids: tuple[str, ...] = ()
 
     def __post_init__(self):

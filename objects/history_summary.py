@@ -1,6 +1,11 @@
+"""Step 05 - Riepilogo dei tentativi di sequenze in un episodio.
 
-"""Riepilogo delle trasformazioni eseguite in un episodio."""
+Le azioni sono sequenze predefinite, identificate da ID arbitrari univoci.
+Una sequenza intera corrisponde a un tentativo, indipendentemente dal numero
+di trasformazioni elementari che contiene.
+"""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from statistics import mean
 
@@ -19,28 +24,25 @@ class HistorySummary:
     @classmethod
     def from_records(
         cls,
-        records: list[AttackRecord],
-        action_ids: tuple[str, ...],
+        records: Sequence[AttackRecord],
+        action_ids: Sequence[str],
     ) -> "HistorySummary":
         """Calcola le statistiche sui tentativi dell'episodio."""
+        actions = tuple(action_ids)
+        if (
+            not actions
+            or any(not isinstance(a, str) or not a.strip() for a in actions)
+            or len(set(actions)) != len(actions)
+        ):
+            raise ValueError("Occorre almeno un action_id univoco e non vuoto")
 
-        if len(action_ids) != 8 or len(set(action_ids)) != 8:
-            raise ValueError("Sono richiesti 8 action_ids univoci")
-
-        if any(not isinstance(a, str) or not a.strip()
-               for a in action_ids):
-            raise ValueError("Identificativo azione non valido")
-
-        if any(not isinstance(r, AttackRecord) for r in records):
+        if any(not isinstance(record, AttackRecord) for record in records):
             raise TypeError("Lo storico deve contenere AttackRecord")
 
-        counts = {action: 0 for action in action_ids}
-
+        counts = {action: 0 for action in actions}
         for record in records:
             if record.action not in counts:
-                raise ValueError(
-                    f"Azione sconosciuta: {record.action}"
-                )
+                raise ValueError(f"Azione sconosciuta: {record.action}")
             counts[record.action] += 1
 
         if not records:
@@ -54,38 +56,25 @@ class HistorySummary:
             )
 
         similarities = [
-            r.semantic_similarity
-            for r in records
-            if r.semantic_similarity is not None
+            record.semantic_similarity for record in records
+            if record.semantic_similarity is not None
         ]
-
         plausibilities = [
-            r.plausibility_score
-            for r in records
-            if r.plausibility_score is not None
+            record.plausibility_score for record in records
+            if record.plausibility_score is not None
         ]
-
-        accepted = sum(
-            r.status == "ACCEPTED" for r in records
-        )
+        accepted = sum(record.status == "ACCEPTED" for record in records)
 
         return cls(
             attempt_count=len(records),
             action_counts=tuple(counts.items()),
-            mean_similarity=(
-                mean(similarities) if similarities else None
-            ),
-            mean_plausibility=(
-                mean(plausibilities) if plausibilities else None
-            ),
-            mean_cost=mean(
-                r.transformation_cost for r in records
-            ),
+            mean_similarity=mean(similarities) if similarities else None,
+            mean_plausibility=mean(plausibilities) if plausibilities else None,
+            mean_cost=mean(record.transformation_cost for record in records),
             valid_rate=accepted / len(records),
         )
 
     def to_dict(self) -> dict:
-        """Restituisce un riepilogo serializzabile."""
         return {
             "attempt_count": self.attempt_count,
             "action_counts": dict(self.action_counts),
@@ -96,5 +85,5 @@ class HistorySummary:
         }
 
     def to_context_dict(self) -> dict:
-        """Restituisce le statistiche per ContextBuilder."""
+        """Compatibilita' con le vecchie integrazioni; il nuovo contesto non lo usa."""
         return self.to_dict()

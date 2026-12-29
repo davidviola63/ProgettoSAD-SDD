@@ -1,0 +1,109 @@
+{
+  "catalog_version": "sequences_v1",
+  "source_catalog": "textflint_actions.json",
+  "purpose": "Benchmark di validità e qualità delle perturbazioni testuali; sequenze non ottimizzate rispetto alle predizioni dei detector",
+  "action_ids": [
+    "SEQ01",
+    "SEQ02",
+    "SEQ03",
+    "SEQ04",
+    "SEQ05",
+    "SEQ06",
+    "SEQ07",
+    "SEQ08",
+    "SEQ09",
+    "SEQ10"
+  ],
+  "sequences": {
+    "SEQ01": {
+      "transformations": [
+        "UT04",
+        "UT05",
+        "UT07"
+      ],
+      "length": 3
+    },
+    "SEQ02": {
+      "transformations": [
+        "UT02",
+        "UT01",
+        "UT03"
+      ],
+      "length": 3
+    },
+    "SEQ03": {
+      "transformations": [
+        "UT06",
+        "UT03",
+        "UT08"
+      ],
+      "length": 3
+    },
+    "SEQ04": {
+      "transformations": [
+        "UT01",
+        "UT06",
+        "UT08"
+      ],
+      "length": 3
+    },
+    "SEQ05": {
+      "transformations": [
+        "UT05",
+        "UT07",
+        "UT02",
+        "UT04"
+      ],
+      "length": 4
+    },
+    "SEQ06": {
+      "transformations": [
+        "UT05",
+        "UT06",
+        "UT04",
+        "UT03"
+      ],
+      "length": 4
+    },
+    "SEQ07": {
+      "transformations": [
+        "UT01",
+        "UT07",
+        "UT08",
+        "UT02"
+      ],
+      "length": 4
+    },
+    "SEQ08": {
+      "transformations": [
+        "UT02",
+        "UT04",
+        "UT06",
+        "UT03",
+        "UT08"
+      ],
+      "length": 5
+    },
+    "SEQ09": {
+      "transformations": [
+        "UT07",
+        "UT03",
+        "UT05",
+        "UT04",
+        "UT01"
+      ],
+      "length": 5
+    },
+    "SEQ10": {
+      "transformations": [
+        "UT01",
+        "UT05",
+        "UT06",
+        "UT07",
+        "UT02",
+        "UT08"
+      ],
+      "length": 6
+    }
+  }
+}
