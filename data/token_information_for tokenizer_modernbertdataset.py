@@ -69,8 +69,8 @@ def analyze(path):
 
 # Analizza entrambi gli insiemi.
 results = (
-    analyze("data/processed/train.json")
-    + analyze("data/processed/test.json")
+    analyze("processed/train.json")
+    + analyze("processed/test.json")
 )
 
 # Valuta la copertura sull'intero dataset.
@@ -93,7 +93,7 @@ for limit in LIMITS:
 print(f"\nLimite consigliato: {recommended}")
 
 # Esporta i dati per l'analisi statistica.
-output = Path("data/results/token_lengths.csv")
+output = Path("results/token_lengths.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
 
 with output.open("w", newline="", encoding="utf-8") as file:

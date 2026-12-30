@@ -1,4 +1,5 @@
 # Ambienti virtuali
+.venv-textattack/
 .venv/
 venv/
 env/

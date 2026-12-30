@@ -52,7 +52,7 @@ class TextFlintBackend:
 
     def __call__(self, transformation_name: str, text: str) -> str | None:
         try:
-            from textflint.input_layer.component.sample.ut_sample import UTSample
+            from textflint.input.component.sample.ut_sample import UTSample
         except ImportError as exc:
             raise RuntimeError(
                 "TextFlint non disponibile: installare la dipendenza nell'ambiente del progetto"
@@ -60,10 +60,19 @@ class TextFlintBackend:
 
         if transformation_name not in self._classes:
             # TextFlint impiega un modulo distinto per ciascuna UT. Es.: WordCase -> word_case.
-            module_name = "".join(
-                ("_" + c.lower()) if c.isupper() and i else c.lower()
-                for i, c in enumerate(transformation_name)
-            )
+            # Associa ogni classe TextFlint al suo modulo effettivo.
+            TRANSFORMATION_MODULES = {
+                "WordCase": "word_case",
+                "Punctuation": "punctuation",
+                "Contraction": "contraction",
+                "Keyboard": "keyboard",
+                "Typos": "typos",
+                "SpellingError": "spelling_error",
+                "SwapSynWordNet": "swap_syn_wordnet",
+                "InsertAdv": "insert_adv",
+            }
+
+            module_name = TRANSFORMATION_MODULES[transformation_name]
             last_error: ImportError | None = None
             for prefix in (
                 "textflint.generation.transformation.UT",
